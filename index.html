@@ -1,16 +1,31 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"></head>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퐁글 — 우리 가족이 함께 쓰는 감정일기</title>
+<!-- OG 태그: 카톡·맘카페·인스타 공유 시 미리보기 (클릭률 직결) -->
+<meta property="og:title" content="퐁글 — 우리 가족이 함께 쓰는 감정일기">
+<meta property="og:description" content="아이가 먼저 '엄마, 오늘의 감정은 어때?' 하고 묻기 시작해요. 하루 한 질문, 가족 감정일기.">
+<meta property="og:image" content="https://readytoheartinc-a11y.github.io/pongle-link/og.png">
+<!-- ↑ og.png (1200x630, 퐁 캐릭터+한 줄 카피) 저장소에 함께 업로드 -->
+<meta property="og:url" content="https://readytoheartinc-a11y.github.io/pongle-link/">
+</head>
 <body>
 <script>
+  var params  = new URLSearchParams(location.search);
+  var channel = params.get("c") || "direct";   // ?c=ig / cafe / hd / qr ...
+
+  var iosUrl = "https://apps.apple.com/kr/app/%ED%90%81%EA%B8%80-%EA%B0%90%EC%A0%95%EC%86%8C%ED%86%B5%EC%95%B1/id6756533968";
+  // Play referrer: 설치 후 GA/Firebase까지 채널이 전달됨 → 채널별 '설치 수' 측정
+  var aosUrl = "https://play.google.com/store/apps/details?id=com.readytoheart.pongle"
+             + "&referrer=" + encodeURIComponent("utm_source=" + channel + "&utm_medium=onelink");
+  var webUrl = "https://www.readytoheart.com/?utm_source=" + channel + "&utm_medium=onelink";
+
   var ua = navigator.userAgent.toLowerCase();
-  if (/android/.test(ua)) {
-    location.href = 'https://play.google.com/store/apps/details?id=com.readytoheart.pongle';
-  } else if (/iphone|ipad|ipod/.test(ua)) {
-    location.href = 'https://apps.apple.com/kr/app/%ED%90%81%EA%B8%80-%EA%B0%90%EC%A0%95%EC%86%8C%ED%86%B5%EC%95%B1/id6756533968';
-  } else {
-    location.href = 'https://www.readytoheart.com/';
-  }
+  if (/android/.test(ua))                 location.replace(aosUrl);
+  else if (/iphone|ipad|ipod/.test(ua))   location.replace(iosUrl);
+  else                                    location.replace(webUrl);
 </script>
 </body>
 </html>

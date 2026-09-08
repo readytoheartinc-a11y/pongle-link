@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8e9">
+  <meta name="apple-itunes-app" content="app-id=6756533968">
+  <title>리드인 × 퐁글 가족 독서 프로그램</title>
+  <meta name="description" content="이번 주에 읽은 책 이야기를 퐁글에서 가족과 이어가세요.">
+  <meta property="og:title" content="리드인 × 퐁글 가족 독서 프로그램">
+  <meta property="og:description" content="이번 주에 읽은 책 이야기를 가족과 함께 나눠요.">
+  <meta property="og:image" content="https://link.readytoheart.com/og.png">
+  <meta property="og:url" content="https://link.readytoheart.com/p/">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #2f2a22;
+      --muted: #766f63;
+      --brand: #e6b83f;
+      --brand-dark: #9a6814;
+      --cream: #fff8e9;
+      --card: rgba(255, 255, 255, .9);
+      --line: #eadfc9;
+      --green: #66835d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 8%, rgba(238, 199, 85, .34), transparent 26rem),
+        radial-gradient(circle at 92% 78%, rgba(102, 131, 93, .14), transparent 24rem),
+        var(--cream);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      word-break: keep-all;
+    }
+
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .page {
+      width: min(100%, 480px);
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(30px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 750;
+      color: var(--brand-dark);
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 7px 18px rgba(119, 85, 22, .12);
+      font-size: 19px;
+    }
+
+    .hero { padding: 42px 4px 28px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 13px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 8.2vw, 40px);
+      line-height: 1.2;
+      letter-spacing: -.055em;
+    }
+
+    .hero p {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: -.018em;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid rgba(234, 223, 201, .85);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: 0 18px 45px rgba(84, 63, 24, .09);
+      backdrop-filter: blur(8px);
+    }
+
+    .card-label {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .code-row {
+      min-height: 68px;
+      padding: 10px 11px 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fffdf8;
+    }
+
+    .code {
+      min-width: 0;
+      flex: 1;
+      color: #3c3428;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .copy-button {
+      flex: none;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 12px;
+      color: var(--brand-dark);
+      background: #fff1c8;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .copy-button:disabled { opacity: .45; cursor: default; }
+
+    .steps {
+      margin: 19px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      list-style: none;
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      align-items: center;
+      gap: 10px;
+      color: #5f584e;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .step-number {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .primary {
+      min-height: 56px;
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      color: #fff;
+      background: linear-gradient(135deg, #ecc755, #d9a72b);
+      box-shadow: 0 10px 22px rgba(181, 132, 24, .24);
+      font: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .primary:disabled { opacity: .45; box-shadow: none; cursor: default; }
+
+    .action-note {
+      margin: 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .store-links {
+      margin-top: 17px;
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .store-links a {
+      padding: 8px 10px;
+      color: #655d50;
+      font-size: 12px;
+      font-weight: 650;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .privacy {
+      margin: 24px 6px 0;
+      padding-top: 19px;
+      border-top: 1px solid rgba(118, 111, 99, .16);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .error {
+      display: none;
+      margin: 9px 2px 0;
+      color: #b3512f;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      z-index: 10;
+      padding: 12px 17px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(47, 42, 34, .92);
+      box-shadow: 0 9px 28px rgba(0, 0, 0, .18);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 14px);
+      transition: opacity .2s, transform .2s;
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (min-width: 700px) {
+      .page { justify-content: center; padding-top: 46px; padding-bottom: 46px; }
+      .hero { padding-top: 34px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🌱</span>
+      <span>리드인 × 퐁글</span>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow"><span aria-hidden="true">📚</span> 가족 독서 대화</div>
+      <h1>이번 주 책 이야기를<br>가족과 이어가요</h1>
+      <p>수업에서 읽은 책에 맞춘 질문을 받아보고,<br>아이의 생각을 편안하게 나눠보세요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="invite-title">
+      <p id="invite-title" class="card-label">기관 참여코드</p>
+      <div class="code-row">
+        <span id="invite-code" class="code" aria-live="polite">--------</span>
+        <button id="copy-button" class="copy-button" type="button">코드 복사</button>
+      </div>
+      <p id="code-error" class="error">유효한 참여코드가 없는 링크예요. 학원에서 받은 링크를 다시 확인해 주세요.</p>
+
+      <ol class="steps">
+        <li><span class="step-number">1</span><span>퐁글 앱을 열거나 설치해요.</span></li>
+        <li><span class="step-number">2</span><span>참여코드를 확인하고 기관 프로그램에 들어가요.</span></li>
+        <li><span class="step-number">3</span><span>매주 책에 맞는 질문으로 가족과 대화해요.</span></li>
+      </ol>
+
+      <div class="actions">
+        <button id="open-button" class="primary" type="button">퐁글 앱에서 계속하기</button>
+        <p class="action-note">앱이 없으면 스토어로 이동해요. 설치 후 마이페이지 → 기관 프로그램에서 위 코드를 입력해 주세요.</p>
+      </div>
+
+      <nav class="store-links" aria-label="앱 다운로드">
+        <a id="ios-link" href="#">App Store</a>
+        <a id="android-link" href="#">Google Play</a>
+      </nav>
+    </section>
+
+    <p class="privacy">작성한 답변은 퐁글에서 확인할 수 있어요. 기관에는 참여 여부만 전달되며 비공개 답변 내용은 전달되지 않습니다.</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">참여코드를 복사했어요</div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var rawCode = params.get('code') || '';
+      var code = rawCode.replace(/[\s-]/g, '').toUpperCase();
+      var validCode = /^[A-HJ-NP-Z2-9]{8}$/.test(code);
+      var rawChannel = (params.get('c') || 'readin').toLowerCase();
+      var channel = /^[a-z0-9_-]{1,40}$/.test(rawChannel) ? rawChannel : 'readin';
+      var iosUrl = 'https://apps.apple.com/kr/app/%ED%90%81%EA%B8%80-%EA%B0%90%EC%A0%95%EC%86%8C%ED%86%B5%EC%95%B1/id6756533968';
+      var referrer = new URLSearchParams({
+        utm_source: channel,
+        utm_medium: 'institution_invite'
+      });
+      if (validCode) referrer.set('program_invite_code', code);
+      var androidUrl = 'https://play.google.com/store/apps/details?id=com.readytoheart.pongle&referrer=' +
+        encodeURIComponent(referrer.toString());
+      var appUrl = 'pongle://program-invite?' + new URLSearchParams({
+        code: validCode ? code : '',
+        c: channel
+      }).toString();
+
+      var codeElement = document.getElementById('invite-code');
+      var copyButton = document.getElementById('copy-button');
+      var openButton = document.getElementById('open-button');
+      var errorElement = document.getElementById('code-error');
+      var toast = document.getElementById('toast');
+      var toastTimer;
+
+      document.getElementById('ios-link').href = iosUrl;
+      document.getElementById('android-link').href = androidUrl;
+      codeElement.textContent = validCode ? code : '--------';
+      copyButton.disabled = !validCode;
+      openButton.disabled = !validCode;
+      errorElement.style.display = validCode ? 'none' : 'block';
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+      }
+
+      function legacyCopyCode() {
+        var input = document.createElement('textarea');
+        input.value = code;
+        input.setAttribute('readonly', '');
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        var copied = document.execCommand('copy');
+        input.remove();
+        return copied;
+      }
+
+      function copyCode() {
+        if (!validCode) return false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            showToast('참여코드를 복사했어요');
+          }).catch(function () {
+            if (legacyCopyCode()) showToast('참여코드를 복사했어요');
+          });
+          return true;
+        }
+        if (!legacyCopyCode()) return false;
+        showToast('참여코드를 복사했어요');
+        return true;
+      }
+
+      copyButton.addEventListener('click', copyCode);
+      openButton.addEventListener('click', function () {
+        if (!validCode) return;
+        copyCode();
+        var ua = navigator.userAgent.toLowerCase();
+        var fallback = /android/.test(ua) ? androidUrl : iosUrl;
+        var leftAt = Date.now();
+        window.location.href = appUrl;
+        setTimeout(function () {
+          if (document.visibilityState === 'visible' && Date.now() - leftAt < 3000) {
+            window.location.href = fallback;
+          }
+        }, 1400);
+      });
+    })();
+  </script>
+</body>
+</html>

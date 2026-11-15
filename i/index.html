@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="퐁글에서 가족과 함께 마음을 나눠요. 선물 받은 초대코드로 가족에 참여하세요.">
+  <link rel="canonical" href="https://link.readytoheart.com/i/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="퐁글 가족 초대가 도착했어요">
+  <meta property="og:description" content="우리 가족의 하루와 마음을 퐁글에서 함께 나눠요.">
+  <meta property="og:url" content="https://link.readytoheart.com/i/">
+  <meta property="og:image" content="https://link.readytoheart.com/og.png">
+  <meta name="theme-color" content="#fff5dc">
+  <title>퐁글 · 가족 초대</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./page.mjs"></script>
+</head>
+<body>
+  <main class="page">
+    <a class="wordmark" href="https://readytoheart.com" rel="noreferrer">퐁글</a>
+    <section class="hero" aria-labelledby="page-title">
+      <span class="eyebrow">우리 가족의 마음을 잇는 시간</span>
+      <h1 id="page-title">가족 초대가<br>도착했어요</h1>
+      <p class="lead">하루 한 질문, 가족과 나눈 이야기.<br>퐁글에서 함께 시작해요.</p>
+    </section>
+
+    <section class="coupon" aria-labelledby="invite-title">
+      <h2 id="invite-title">가족 초대코드</h2>
+      <p class="coupon-description">퐁글 앱에서 초대코드를 입력하면<br>가족에 참여할 수 있어요.</p>
+      <div class="coupon-code-row">
+        <code id="invite-code" aria-label="가족 초대코드">--------</code>
+        <button id="copy-code" class="copy-button" type="button" disabled>코드 복사</button>
+      </div>
+      <p class="coupon-note">우리 가족이 함께 쓰는 코드예요. 초대할 가족에게만 전달해주세요.</p>
+    </section>
+
+    <p class="warning" id="invalid-code" role="status" hidden>유효한 초대코드가 없어요. 가족에게 받은 링크를 다시 확인해주세요.</p>
+
+    <section class="actions" aria-label="퐁글 앱 열기 및 설치">
+      <a class="primary-button" id="open-app" href="https://link.readytoheart.com/i" rel="noreferrer" hidden>퐁글 앱에서 초대 확인하기</a>
+      <p class="open-help" id="open-help">설치 후 가입 화면이나 내정보의 가족 선택에서<br>위 초대코드를 입력해주세요.</p>
+      <div class="store-buttons">
+        <a id="app-store" href="https://apps.apple.com/app/id6756533968" rel="noreferrer">App Store에서 설치</a>
+        <a id="play-store" href="https://play.google.com/store/apps/details?id=com.readytoheart.pongle" rel="noreferrer">Google Play에서 설치</a>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+    <noscript><p class="warning">초대코드 확인에는 자바스크립트가 필요해요. 가족에게 초대코드를 직접 받아 앱에서 입력할 수도 있어요.</p></noscript>
+    <footer>가족 참여는 퐁글 앱에서 확인 후 진행돼요.</footer>
+  </main>
+</body>
+</html>

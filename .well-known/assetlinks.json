@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.readytoheart.pongle",
+      "sha256_cert_fingerprints": [
+        "8A:A7:8C:9F:AF:DA:FF:2D:1E:2C:08:AA:EF:A4:55:03:A4:5C:84:FD:C7:E3:35:66:86:E8:E1:C2:EE:1F:6F:4B"
+      ]
+    }
+  }
+]

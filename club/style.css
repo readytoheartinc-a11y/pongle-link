@@ -1,0 +1,38 @@
+:root { color-scheme: light; --paper: #fffdf8; --background: #fff5dc; --ink: #4b3324; --muted: #857c66; --line: #eadfca; --yellow: #edc755; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; word-break: keep-all; }
+a { color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #805c00; outline-offset: 4px; }
+.page { width: min(100%, 520px); margin: 0 auto; padding: 28px 24px 24px; }
+.wordmark { display: inline-block; text-decoration: none; font-size: 24px; font-weight: 800; letter-spacing: -1.5px; }
+.hero { text-align: center; padding: 44px 0 28px; }
+.eyebrow { color: #927124; font-size: 12px; font-weight: 750; letter-spacing: 1.7px; }
+h1 { font-size: clamp(31px, 8.2vw, 38px); line-height: 1.35; margin: 12px 0 16px; letter-spacing: -1.5px; font-weight: 800; }
+.lead { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0; }
+.benefit-preview { text-align: left; border: 1px solid #e7d9b9; border-radius: 24px; padding: 27px 24px 21px; margin-top: 30px; background: linear-gradient(145deg, #fffdf8, #fff9e6); box-shadow: 0 10px 32px #a7873410; }
+.preview-label { color: #98833e; font-size: 12px; font-weight: 600; }
+.benefit-preview strong { display: block; margin-top: 12px; font-size: 23px; line-height: 1.45; letter-spacing: -.7px; }
+.benefit-preview p { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 12px 0 21px; }
+.preview-tabs { display: flex; border-top: 1px solid var(--line); padding-top: 17px; gap: 8px; justify-content: space-between; font-size: 11px; color: #8a7558; }
+.coupon { padding: 23px 20px 19px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); margin-bottom: 24px; }
+.coupon .eyebrow { font-size: 11px; letter-spacing: .5px; }
+h2 { font-size: 21px; line-height: 1.45; letter-spacing: -.6px; margin: 7px 0 12px; }
+.coupon-description { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0 0 18px; }
+.coupon-code-row { display: flex; align-items: center; gap: 10px; padding: 14px 12px; border-radius: 12px; background: #f7f3e9; }
+#coupon-code { min-width: 0; flex: 1; overflow-wrap: anywhere; word-break: break-all; font-size: 14px; font-weight: 650; line-height: 1.6; user-select: all; -webkit-user-select: all; }
+.copy-button { flex-shrink: 0; color: var(--ink); font-size: 12px; min-height: 44px; padding: 0 13px; border: 1px solid #e4dac6; background: #fff; border-radius: 9px; cursor: pointer; }
+.coupon-note { color: var(--muted); margin: 13px 0 0; font-size: 11px; line-height: 1.6; }
+.actions { padding-top: 2px; }
+.primary-button { display: flex; align-items: center; justify-content: center; min-height: 56px; background: var(--yellow); color: #fff; border-radius: 16px; text-align: center; font-size: 17px; font-weight: 750; text-decoration: none; padding: 15px 12px; box-shadow: 0 4px 12px #b28a2720; }
+.open-help, .install-help { text-align: center; font-size: 12px; color: var(--muted); line-height: 1.7; margin: 14px 3px 20px; }
+.store-buttons { display: flex; gap: 10px; }
+.store-buttons a { display: flex; align-items: center; justify-content: center; flex: 1; text-align: center; min-height: 49px; border: 1px solid #ddcfaf; border-radius: 13px; background: #fffaf0; padding: 12px 6px; font-size: 12px; font-weight: 600; text-decoration: none; }
+.install-help { font-size: 11px; margin-top: 15px; }
+.warning { padding: 15px; margin: 0 0 18px; border-radius: 12px; background: #f6ecd7; color: #7f642e; font-size: 13px; line-height: 1.7; }
+.status { color: #795b25; font-size: 12px; line-height: 1.6; text-align: center; }
+.status:empty { display: none; }
+footer { border-top: 1px solid #e9ddc4; margin-top: 27px; padding-top: 20px; text-align: center; color: #9b8a6c; font-size: 10px; line-height: 1.7; }
+@media (max-width: 360px) { .page { padding: 22px 18px; } .hero { padding-top: 32px; } .benefit-preview { padding: 22px 20px; } h2 { font-size: 19px; } .coupon { padding: 21px 16px; } }

@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["W3VL54P6B4.com.readytoheart.pongle"],
+        "components": [
+          { "/": "/go" },
+          { "/": "/go/" }
+        ]
+      }
+    ]
+  }
+}

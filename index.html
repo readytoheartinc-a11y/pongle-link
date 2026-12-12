@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>퐁글 — 우리 가족이 함께 쓰는 감정일기</title>
 <!-- OG 태그: 카톡·맘카페·인스타 공유 시 미리보기 (클릭률 직결) -->
 <meta property="og:title" content="퐁글 — 우리 가족이 함께 쓰는 감정일기">
@@ -12,20 +13,10 @@
 <meta property="og:url" content="https://link.readytoheart.com/">
 </head>
 <body>
-<script>
-  var params  = new URLSearchParams(location.search);
-  var channel = params.get("c") || "direct";   // ?c=ig / cafe / hd / qr ...
-
-  var iosUrl = "https://apps.apple.com/kr/app/%ED%90%81%EA%B8%80-%EA%B0%90%EC%A0%95%EC%86%8C%ED%86%B5%EC%95%B1/id6756533968";
-  // Play referrer: 설치 후 GA/Firebase까지 채널이 전달됨 → 채널별 '설치 수' 측정
-  var aosUrl = "https://play.google.com/store/apps/details?id=com.readytoheart.pongle"
-             + "&referrer=" + encodeURIComponent("utm_source=" + channel + "&utm_medium=onelink");
-  var webUrl = "https://www.readytoheart.com/?utm_source=" + channel + "&utm_medium=onelink";
-
-  var ua = navigator.userAgent.toLowerCase();
-  if (/android/.test(ua))                 location.replace(aosUrl);
-  else if (/iphone|ipad|ipod/.test(ua))   location.replace(iosUrl);
-  else                                    location.replace(webUrl);
-</script>
+<script type="module" src="./landing.mjs"></script>
+<p>퐁글로 이동하고 있어요</p>
+<p>자동으로 이동하지 않으면 스토어를 선택해 주세요</p>
+<a href="https://apps.apple.com/kr/app/id6756533968">App Store</a> ·
+<a href="https://play.google.com/store/apps/details?id=com.readytoheart.pongle">Google Play</a>
 </body>
 </html>
